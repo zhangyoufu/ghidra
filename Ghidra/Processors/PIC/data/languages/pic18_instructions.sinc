@@ -348,6 +348,12 @@ srcREG: "PC"		is a=0 & f8=0xf9						{
 	export PCL; 
 }
 
+# File Register specified by an 8-bit file register offset within Bank specified by BSR # (Banked mode) 
+dfLoc: f8	is a=1 & f8									{
+	addr:2 = (zext(BSR) << 8) + f8; 
+	export *[DATA]:1 addr; 
+}
+
 dfLoc: f8			is a=0 & f8_57=0x0 & f8					{ export *[DATA]:1 f8; } # 0x00-0x1f   (Access mode)
 dfLoc: f8			is a=0 & f8_57=0x1 & f8					{ export *[DATA]:1 f8; } # 0x20-0x3f   (Access mode)
 dfLoc: f8			is a=0 & f8_57=0x2 & f8					{ export *[DATA]:1 f8; } # 0x40-0x5f   (Access mode)
